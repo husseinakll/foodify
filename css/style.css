@@ -1,0 +1,1583 @@
+/* =========================================================
+   FOODIFY – Stylesheet (shared by all pages)
+   1. Colors   2. Base   3. Header & nav   4. Buttons
+   5. Home: hero   6. Home: cards   7. Home: recipes & about
+   8. Footer   9. Responsive   10. Inner pages
+   ========================================================= */
+
+/* ---------- 1. COLOR VARIABLES (change a color once, it updates everywhere) ---------- */
+:root {
+    color-scheme: light;
+    --green: #245c3b;
+    --green-dark: #193f2b;
+    --green-soft: #e8efe5;
+    --orange: #f27b3d;
+    --ink: #26332a;
+    --muted: #5f665f;          /* darker gray for readable contrast */
+    --cream: #fbfaf5;
+    --white: #fff;
+}
+
+/* ---------- 2. BASE STYLES ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+/* ---------- 3. HEADER & NAVIGATION (sticky bar at the top) ---------- */
+.site-header {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px max(5vw, calc((100vw - 1180px) / 2));
+    background: rgb(251 250 245 / 92%);
+    border-bottom: 1px solid #e8e7df;
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green-dark);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border-radius: 10px 10px 10px 3px;
+    background: var(--orange);
+    color: var(--white);
+    font-family: "Playfair Display", serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    letter-spacing: 0;
+}
+
+.brand-dot {
+    color: var(--orange);
+}
+
+nav {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: min(470px, 50vw);
+    align-items: center;
+    padding: 4px;
+    border: 1px solid #e8e7df;
+    border-radius: 999px;
+    background: var(--white);
+}
+
+/* Green "pill" that slides behind the link you hover */
+nav::before {
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 5);
+    border-radius: 999px;
+    background: var(--green-soft);
+    content: "";
+    opacity: 0;
+    transform: translateX(var(--pill-position, 0));
+    transition: transform 0.18s ease-out, opacity 0.12s ease;
+}
+
+nav a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 8px;
+    border-radius: 999px;
+    color: #647068;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.12s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--green-dark);
+}
+
+nav:has(a:nth-of-type(1):hover, a:nth-of-type(1):focus-visible)::before {
+    --pill-position: 0%;
+    opacity: 1;
+}
+
+nav:has(a:nth-of-type(2):hover, a:nth-of-type(2):focus-visible)::before {
+    --pill-position: 100%;
+    opacity: 1;
+}
+
+nav:has(a:nth-of-type(3):hover, a:nth-of-type(3):focus-visible)::before {
+    --pill-position: 200%;
+    opacity: 1;
+}
+
+nav:has(a:nth-of-type(4):hover, a:nth-of-type(4):focus-visible)::before {
+    --pill-position: 300%;
+    opacity: 1;
+}
+
+nav:has(a:nth-of-type(5):hover, a:nth-of-type(5):focus-visible)::before {
+    --pill-position: 400%;
+    opacity: 1;
+}
+
+/* Active page link (the page you are on) */
+nav a.active {
+    background: var(--green-soft);
+    color: var(--green-dark);
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: -2px;
+}
+
+/* ---------- 4. BUTTONS & LINKS ---------- */
+.header-cta,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.header-cta {
+    padding: 11px 17px;
+    background: var(--green);
+    color: var(--white);
+}
+
+.header-cta span,
+.button span {
+    font-size: 1.1rem;
+}
+
+.header-cta:hover,
+.button:hover {
+    transform: translateY(-2px);
+}
+
+/* Centered content container used on every section */
+.page-width {
+    width: min(1120px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+/* ---------- 5. HOME: HERO SECTION (big intro at the top) ---------- */
+.hero {
+    display: grid;
+    min-height: 570px;
+    grid-template-columns: 1fr 0.94fr;
+    align-items: center;
+    gap: 56px;
+    padding-block: 70px 82px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 18px;
+    color: var(--green);
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.eyebrow span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2 {
+    color: var(--green-dark);
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: -0.045em;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: clamp(3.2rem, 6vw, 5.3rem);
+    line-height: 0.99;
+}
+
+h1 span,
+.recipe-copy h2 span,
+.about h2 span {
+    color: var(--orange);
+}
+
+.hero-description {
+    max-width: 440px;
+    margin-bottom: 27px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.button {
+    padding: 14px 20px;
+}
+
+.button-primary {
+    background: var(--green);
+    color: var(--white);
+}
+
+.button-primary:hover,
+.header-cta:hover {
+    background: var(--green-dark);
+}
+
+.text-link {
+    color: var(--green);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration-color: #b7c8b9;
+    text-underline-offset: 5px;
+}
+
+.social-proof {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 42px;
+}
+
+.avatar-stack {
+    display: flex;
+}
+
+.avatar-stack span {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    margin-left: -7px;
+    place-items: center;
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    background: var(--green-soft);
+    font-size: 1rem;
+}
+
+.avatar-stack span:first-child {
+    margin-left: 0;
+}
+
+.social-proof p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.social-proof strong {
+    color: var(--ink);
+    font-size: 0.83rem;
+}
+
+.hero-art {
+    position: relative;
+    min-height: 400px;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 5px 25px 5px 12px;
+    overflow: hidden;
+    border-radius: 48% 48% 32px 32px;
+    background: #dce5d2;
+    transform: rotate(2deg);
+}
+
+.hero-image img,
+.card-image img,
+.recipe-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-image img {
+    transform: rotate(-2deg) scale(1.06);
+}
+
+.fresh-badge {
+    position: absolute;
+    top: 8px;
+    right: -3px;
+    display: grid;
+    width: 94px;
+    height: 94px;
+    align-content: center;
+    border: 5px solid var(--cream);
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transform: rotate(9deg);
+}
+
+.fresh-badge span {
+    font-size: 1.25rem;
+}
+
+.hero-note {
+    position: absolute;
+    right: -8px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 17px 12px 12px;
+    border-radius: 15px;
+    background: var(--white);
+    box-shadow: 0 12px 35px rgb(34 54 38 / 13%);
+}
+
+.hero-note > span {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--green-soft);
+    font-size: 1.3rem;
+}
+
+.hero-note p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.hero-note strong {
+    color: var(--green-dark);
+    font-size: 0.85rem;
+}
+
+/* ---------- 6. SECTIONS & FOOD CARDS ---------- */
+.section-block {
+    padding-block: 78px;
+}
+
+.restaurants {
+    background: #f1f3eb;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-bottom: 0;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1.08;
+}
+
+.section-heading > .text-link {
+    margin-bottom: 7px;
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.food-card {
+    overflow: hidden;
+    border: 1px solid #ecece4;
+    border-radius: 19px;
+    background: var(--white);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.food-card:hover {
+    box-shadow: 0 15px 35px rgb(38 51 42 / 10%);
+    transform: translateY(-5px);
+}
+
+.card-image {
+    position: relative;
+    height: 205px;
+    overflow: hidden;
+    background: var(--green-soft);
+}
+
+.card-image img {
+    transition: transform 0.4s ease;
+}
+
+.food-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-tag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--green);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 17px;
+}
+
+.card-content h3 {
+    margin-bottom: 5px;
+    color: var(--green-dark);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.2rem;
+}
+
+.card-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.rating {
+    align-self: flex-start;
+    color: #c76a27;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---------- 7. HOME: RECIPES TEASER & ABOUT STRIP ---------- */
+.recipes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding-block: 95px;
+}
+
+.recipe-copy h2 {
+    margin-bottom: 18px;
+    font-size: clamp(2.45rem, 4vw, 3.7rem);
+}
+
+.recipe-copy > p:not(.eyebrow) {
+    max-width: 410px;
+    margin-bottom: 25px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.recipe-photo {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--green-soft);
+}
+
+.recipe-sticker {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    padding: 14px 18px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    transform: rotate(8deg);
+}
+
+.recipe-sticker span {
+    font-size: 1rem;
+}
+
+.about {
+    padding-block: 68px;
+    background: var(--green-dark);
+    color: var(--white);
+}
+
+.about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 42px;
+}
+
+.about .eyebrow {
+    color: #d4e4d4;
+}
+
+.about h2 {
+    color: var(--white);
+}
+
+.about-inner > p {
+    max-width: 430px;
+    margin: 0;
+    color: #d0dbd1;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.about-link {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid #6c8c73;
+    border-radius: 50%;
+    color: var(--white);
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.about-link:hover {
+    background: var(--green);
+}
+
+/* ---------- 8. FOOTER ---------- */
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px max(5vw, calc((100vw - 1180px) / 2));
+}
+
+footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* ---------- 9. RESPONSIVE: tablets (760px and below) ---------- */
+@media (max-width: 760px) {
+    .site-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+        padding: 12px 18px;
+    }
+
+    .brand {
+        margin-right: auto;
+    }
+
+    .header-cta {
+        padding: 9px 13px;
+        font-size: 0.8rem;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    nav a {
+        padding: 9px 11px;
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-block: 55px 60px;
+    }
+
+    .hero-art {
+        width: min(500px, 100%);
+        min-height: 350px;
+        margin-inline: auto;
+    }
+
+    .hero-image {
+        inset-inline: 8px 22px;
+    }
+
+    .restaurant-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .restaurant-grid .food-card:last-child {
+        display: none;
+    }
+
+    .recipes {
+        gap: 32px;
+        padding-block: 70px;
+    }
+
+    .recipe-photo {
+        height: 280px;
+    }
+
+    .about-inner {
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+    }
+
+    .about-inner > p {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .about-link {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+/* Phones (520px and below) */
+@media (max-width: 520px) {
+    .site-header {
+        gap: 9px 12px;
+    }
+
+    .brand {
+        font-size: 1.2rem;
+    }
+
+    .brand-mark {
+        width: 28px;
+        height: 28px;
+    }
+
+    .header-cta {
+        gap: 6px;
+        padding: 8px 11px;
+        font-size: 0.74rem;
+    }
+
+    nav a {
+        padding: 9px 7px;
+        font-size: 0.73rem;
+    }
+
+    .page-width {
+        width: min(100% - 36px, 420px);
+    }
+
+    .hero {
+        padding-top: 46px;
+    }
+
+    h1 {
+        font-size: clamp(3rem, 13vw, 4rem);
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .hero-actions .text-link {
+        padding-top: 13px;
+        font-size: 0.82rem;
+    }
+
+    .hero-art {
+        min-height: 290px;
+    }
+
+    .fresh-badge {
+        right: 0;
+        width: 78px;
+        height: 78px;
+        font-size: 0.57rem;
+    }
+
+    .hero-note {
+        right: -2px;
+        bottom: 13px;
+    }
+
+    .section-block {
+        padding-block: 58px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .section-heading > .text-link {
+        padding-top: 27px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .restaurant-grid .food-card:last-child {
+        display: block;
+    }
+
+    .card-image {
+        height: 215px;
+    }
+
+    .recipes {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-block: 62px;
+    }
+
+    .recipe-photo {
+        height: 250px;
+    }
+
+    .about {
+        padding-block: 52px;
+    }
+
+    footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   10. INNER PAGES (restaurants, recipes, about, contact)
+   Everything below is new. It reuses the same colors and
+   the same card style as the home page.
+   ========================================================= */
+
+/* ---------- Page banner (top of every inner page) ---------- */
+.page-hero {
+    padding-block: 70px 60px;
+    background: #f1f3eb;
+    text-align: center;
+}
+
+.page-hero .eyebrow {
+    justify-content: center;
+}
+
+.page-hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+}
+
+.page-hero p:not(.eyebrow) {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+
+/* ---------- RESTAURANTS PAGE – MENU: category filter (CSS only, no JavaScript) ----------
+   How it works:
+   1. There is one hidden radio button per category.
+   2. The visible "buttons" are <label>s connected to the radios.
+      Clicking a label checks its radio.
+   3. The CSS rule "#cat-mains:checked ~ .menu-grid .food-card:not(.mains)"
+      means: when the "Mains" radio is checked, hide every card in
+      the grid that does NOT have the class "mains".
+   ------------------------------------------------------------------ */
+.filter-input {
+    /* Hide the round radio circle, but keep it usable with the keyboard */
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+.filter-bar label {
+    padding: 10px 20px;
+    border: 1px solid #e8e7df;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--green-dark);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-bar label:hover {
+    background: var(--green-soft);
+}
+
+/* The selected category button turns green */
+#cat-all:checked ~ .filter-bar label[for="cat-all"],
+#cat-starters:checked ~ .filter-bar label[for="cat-starters"],
+#cat-mains:checked ~ .filter-bar label[for="cat-mains"],
+#cat-desserts:checked ~ .filter-bar label[for="cat-desserts"],
+#cat-drinks:checked ~ .filter-bar label[for="cat-drinks"] {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--white);
+}
+
+/* Keyboard users (Tab + arrow keys) can see which button is focused */
+#cat-all:focus-visible ~ .filter-bar label[for="cat-all"],
+#cat-starters:focus-visible ~ .filter-bar label[for="cat-starters"],
+#cat-mains:focus-visible ~ .filter-bar label[for="cat-mains"],
+#cat-desserts:focus-visible ~ .filter-bar label[for="cat-desserts"],
+#cat-drinks:focus-visible ~ .filter-bar label[for="cat-drinks"] {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
+
+/* Hide the cards that don't match the chosen category */
+#cat-starters:checked ~ .menu-grid .food-card:not(.starters),
+#cat-mains:checked ~ .menu-grid .food-card:not(.mains),
+#cat-desserts:checked ~ .menu-grid .food-card:not(.desserts),
+#cat-drinks:checked ~ .menu-grid .food-card:not(.drinks) {
+    display: none;
+}
+
+
+/* ---------- MENU: dish grid ---------- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* Price badge in the corner of each card */
+.price {
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* "View details" link at the bottom of each card */
+.card-link {
+    display: block;
+    padding: 0 17px 17px;
+    color: var(--green);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-underline-offset: 5px;
+}
+
+
+/* ---------- MENU: dish details pop-up (CSS only, no JavaScript) ----------
+   Each pop-up has an id, e.g. id="dish-pasta".
+   A link to "#dish-pasta" makes that element the ":target",
+   and the rule ".modal:target" shows it.
+   The "Close" link goes back to the card, so the pop-up hides again.
+   ------------------------------------------------------------------ */
+.modal {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: none;                    /* hidden by default */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(25 63 43 / 70%);  /* dark green see-through background */
+}
+
+.modal:target {
+    display: flex;                    /* shown when its link is clicked */
+}
+
+.modal-box {
+    position: relative;
+    width: min(560px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    background: var(--white);
+}
+
+.modal-box img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.modal-text {
+    padding: 24px 26px 28px;
+}
+
+.modal-text h2 {
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.modal-text p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.modal-text ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--green-dark);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.modal-close:hover {
+    background: var(--orange);
+    color: var(--white);
+}
+
+
+/* ---------- Inner pages on small screens ---------- */
+@media (max-width: 760px) {
+    .menu-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .page-hero {
+        padding-block: 50px 40px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---------- RESTAURANTS PAGE: restaurant cards ---------- */
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* Address + opening time line under each restaurant */
+.card-content .place-info {
+    margin-top: 8px;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* Light green background so the menu stands apart from the restaurant list */
+.menu-section,
+.section-soft {
+    background: #f1f3eb;
+}
+
+
+/* =========================================================
+   RECIPES PAGE
+   ========================================================= */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;      /* each card keeps its own height when opened */
+    gap: 22px;
+}
+
+.recipe-card .card-image {
+    height: 220px;
+}
+
+.recipe-body {
+    padding: 20px;
+}
+
+.recipe-body h3 {
+    margin-bottom: 8px;
+    color: var(--green-dark);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.4rem;
+}
+
+.recipe-body > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Time / servings / difficulty chips */
+.recipe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-meta li {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* ---------- ACCORDION (CSS only, uses the HTML <details> tag) ----------
+   <details> is a built-in HTML element that opens and closes
+   by itself when you click its <summary>. No JavaScript needed.
+   ---------------------------------------------------------------------- */
+.accordion details {
+    border-top: 1px solid #ecece4;
+}
+
+.accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    color: var(--green-dark);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;           /* hide the default triangle */
+}
+
+.accordion summary::-webkit-details-marker {
+    display: none;              /* hide the triangle in Safari */
+}
+
+/* Our own "+" sign, which turns into "−" when the panel is open */
+.accordion summary::after {
+    content: "+";
+    color: var(--orange);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.accordion details[open] summary::after {
+    content: "−";
+}
+
+.accordion summary:hover {
+    color: var(--orange);
+}
+
+.accordion ul,
+.accordion ol {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* Tip box at the bottom of the recipes page */
+.tip-box {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 30px;
+    border-radius: 24px;
+    background: var(--green-dark);
+    color: #d0dbd1;
+}
+
+.tip-box h2 {
+    margin-bottom: 8px;
+    color: var(--white);
+    font-size: 1.8rem;
+}
+
+.tip-box p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.tip-box img {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ABOUT PAGE
+   ========================================================= */
+
+/* Image + text side by side ("split" layout) */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.split-image {
+    overflow: hidden;
+    border-radius: 28px;
+}
+
+.split-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.split-text h2 {
+    margin-bottom: 18px;
+}
+
+.split-text h2 span {
+    color: var(--orange);
+}
+
+.split-text p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* Second split: picture goes on the right on big screens */
+.split-reverse .split-image {
+    order: 2;
+}
+
+/* List of values with icons */
+.values-list {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.values-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.values-list img {
+    flex-shrink: 0;
+    border-radius: 14px;
+}
+
+.values-list h3 {
+    margin-bottom: 4px;
+    color: var(--green-dark);
+    font-size: 1.05rem;
+}
+
+.split-text .values-list p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Team cards */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.team-card {
+    padding: 24px 20px;
+    border: 1px solid #ecece4;
+    border-radius: 19px;
+    background: var(--white);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.team-card:hover {
+    box-shadow: 0 15px 35px rgb(38 51 42 / 10%);
+    transform: translateY(-5px);
+}
+
+.team-card img {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 16px;
+    border: 5px solid var(--green-soft);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.team-card h3 {
+    margin-bottom: 4px;
+    color: var(--green-dark);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.25rem;
+}
+
+.team-card .role {
+    margin-bottom: 10px;
+    color: #a24d1c;             /* dark orange, readable on white */
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.team-card p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CONTACT PAGE
+   ========================================================= */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+    gap: 40px;
+}
+
+/* ---------- Form ---------- */
+.contact-form {
+    padding: 32px;
+    border: 1px solid #ecece4;
+    border-radius: 24px;
+    background: var(--white);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--green-dark);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5d8cf;
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+/* Green border on the field you are typing in */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--green);
+    outline: 2px solid var(--green-soft);
+}
+
+/* HTML5 validation styling:
+   ":user-invalid" only turns red AFTER the visitor has used the field
+   (or pressed Send), so the form does not look wrong before they start. */
+.form-field input:user-invalid,
+.form-field select:user-invalid,
+.form-field textarea:user-invalid {
+    border-color: #c0392b;
+    background: #fdf1ef;
+}
+
+.hint {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: var(--ink);
+    font-size: 0.88rem;
+}
+
+.form-check input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--green);
+}
+
+.contact-form .button {
+    border: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ---------- Success message (CSS only) ----------
+   The form sends the visitor to "contact.html#form-sent".
+   "#form-sent" makes this box the :target, so it becomes visible. */
+.form-success {
+    display: none;
+    margin-bottom: 22px;
+    padding: 16px 20px;
+    border-left: 5px solid var(--green);
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+}
+
+.form-success:target {
+    display: block;
+}
+
+.form-success p {
+    margin: 4px 0 0;
+}
+
+/* ---------- Info card + opening hours table ---------- */
+.info-card {
+    padding: 30px;
+    border-radius: 24px;
+    background: var(--green-dark);
+    color: #d0dbd1;
+}
+
+.info-card h2 {
+    margin-bottom: 14px;
+    color: var(--white);
+    font-size: 1.6rem;
+}
+
+.info-card h2:not(:first-child) {
+    margin-top: 28px;
+}
+
+.info-card address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+.info-card a {
+    color: var(--white);
+}
+
+.hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.hours-table th,
+.hours-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid rgb(255 255 255 / 15%);
+    text-align: left;
+}
+
+.hours-table th {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.hours-table td {
+    text-align: right;
+}
+
+/* ---------- Google Map ---------- */
+.map-wrap {
+    overflow: hidden;
+    border-radius: 24px;
+    line-height: 0;           /* removes the small gap under the iframe */
+}
+
+.map-wrap iframe {
+    width: 100%;
+    height: 400px;
+    border: 0;
+}
+
+
+/* ---------- Restaurants, recipes, about, contact on small screens ---------- */
+@media (max-width: 900px) {
+    .team-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .places-grid,
+    .recipe-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* On phones the picture always comes first */
+    .split-reverse .split-image {
+        order: 0;
+    }
+
+    .tip-box {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 520px) {
+    .places-grid,
+    .recipe-grid,
+    .team-grid,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form,
+    .info-card {
+        padding: 22px;
+    }
+
+    .map-wrap iframe {
+        height: 300px;
+    }
+}
+
+
+/* ---------- HELPER: hide text visually but keep it for screen readers ---------- */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

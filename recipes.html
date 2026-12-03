@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Easy Foodify recipes with ingredients and step-by-step instructions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/illustrator/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Recipes — Foodify</title>
+</head>
+
+<body>
+    <!-- ========== HEADER (same on every page) ========== -->
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Foodify home">
+            <span class="brand-mark" aria-hidden="true">f</span>
+            <span>foodify<span class="brand-dot">.</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="recipes.html" class="active" aria-current="page">Recipes</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <a class="header-cta" href="restaurants.html">Find your food <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+        <!-- ========== PAGE BANNER ========== -->
+        <section class="page-hero">
+            <div class="page-width">
+                <p class="eyebrow"><span></span> SOMETHING GOOD IS COOKING</p>
+                <h1>Cook it <span>at home</span></h1>
+                <p>Our chefs' favorite dishes, made simple. Open "Ingredients" and "Steps" on any recipe to start cooking.</p>
+            </div>
+        </section>
+
+        <!-- ========== RECIPE CARDS ========== -->
+        <section class="section-block page-width" aria-labelledby="recipes-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow"><span></span> CHEF'S PICKS</p>
+                    <h2 id="recipes-title">Simple recipes, big flavor</h2>
+                </div>
+            </div>
+
+            <div class="recipe-grid">
+
+                <!-- ----- Recipe 1 ----- -->
+                <article class="food-card recipe-card">
+                    <div class="card-image">
+                        <img src="images/photoshop/recipe-pasta.jpg" alt="Plate of homemade penne in tomato sauce">
+                        <span class="card-tag">MAIN</span>
+                    </div>
+                    <div class="recipe-body">
+                        <h3>Tomato Basil Pasta</h3>
+                        <p>A rich, simple tomato sauce that tastes like summer.</p>
+                        <ul class="recipe-meta">
+                            <li>30 min</li>
+                            <li>Serves 4</li>
+                            <li>Easy</li>
+                        </ul>
+                        <!-- Accordion: each <details> opens/closes on click -->
+                        <div class="accordion">
+                            <details>
+                                <summary>Ingredients</summary>
+                                <ul>
+                                    <li>400 g penne or spaghetti</li>
+                                    <li>800 g canned tomatoes</li>
+                                    <li>3 garlic cloves, sliced</li>
+                                    <li>3 tbsp olive oil</li>
+                                    <li>A handful of fresh basil</li>
+                                    <li>Parmesan, salt and pepper</li>
+                                </ul>
+                            </details>
+                            <details>
+                                <summary>Steps</summary>
+                                <ol>
+                                    <li>Warm the oil and gently fry the garlic for 1 minute.</li>
+                                    <li>Add the tomatoes, salt and pepper. Simmer for 20 minutes.</li>
+                                    <li>Cook the pasta in salted water until al dente.</li>
+                                    <li>Mix pasta with the sauce and torn basil leaves.</li>
+                                    <li>Serve with grated parmesan.</li>
+                                </ol>
+                            </details>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ----- Recipe 2 ----- -->
+                <article class="food-card recipe-card">
+                    <div class="card-image">
+                        <img src="images/photoshop/recipe-bowl.jpg" alt="Colorful grain bowl with avocado, chickpeas and greens">
+                        <span class="card-tag">HEALTHY</span>
+                    </div>
+                    <div class="recipe-body">
+                        <h3>Green Power Bowl</h3>
+                        <p>Fresh, filling and ready in less time than delivery.</p>
+                        <ul class="recipe-meta">
+                            <li>20 min</li>
+                            <li>Serves 2</li>
+                            <li>Easy</li>
+                        </ul>
+                        <div class="accordion">
+                            <details>
+                                <summary>Ingredients</summary>
+                                <ul>
+                                    <li>150 g quinoa</li>
+                                    <li>1 can chickpeas, drained</li>
+                                    <li>1 avocado</li>
+                                    <li>2 handfuls of spinach</li>
+                                    <li>1 cucumber</li>
+                                    <li>Lemon, olive oil and salt</li>
+                                </ul>
+                            </details>
+                            <details>
+                                <summary>Steps</summary>
+                                <ol>
+                                    <li>Cook the quinoa in salted water for 15 minutes.</li>
+                                    <li>Slice the avocado and cucumber.</li>
+                                    <li>Mix lemon juice, olive oil and salt for the dressing.</li>
+                                    <li>Add spinach, quinoa, chickpeas and vegetables to bowls.</li>
+                                    <li>Pour the dressing on top and serve.</li>
+                                </ol>
+                            </details>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ----- Recipe 3 ----- -->
+                <article class="food-card recipe-card">
+                    <div class="card-image">
+                        <img src="images/photoshop/recipe-tiramisu.jpg" alt="Homemade tiramisu in a glass dish dusted with cocoa">
+                        <span class="card-tag">DESSERT</span>
+                    </div>
+                    <div class="recipe-body">
+                        <h3>Easy Tiramisu</h3>
+                        <p>The classic Italian dessert, with no baking needed.</p>
+                        <ul class="recipe-meta">
+                            <li>25 min + 4 h chill</li>
+                            <li>Serves 6</li>
+                            <li>Medium</li>
+                        </ul>
+                        <div class="accordion">
+                            <details>
+                                <summary>Ingredients</summary>
+                                <ul>
+                                    <li>250 g mascarpone</li>
+                                    <li>3 eggs</li>
+                                    <li>75 g sugar</li>
+                                    <li>200 g ladyfingers</li>
+                                    <li>250 ml strong coffee, cooled</li>
+                                    <li>Cocoa powder</li>
+                                </ul>
+                            </details>
+                            <details>
+                                <summary>Steps</summary>
+                                <ol>
+                                    <li>Whisk the egg yolks with the sugar until pale.</li>
+                                    <li>Fold in the mascarpone until smooth.</li>
+                                    <li>Beat the egg whites until stiff and gently fold them in.</li>
+                                    <li>Dip ladyfingers in coffee and layer them with the cream.</li>
+                                    <li>Chill for 4 hours, then dust with cocoa.</li>
+                                </ol>
+                            </details>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========== CHEF'S TIP ========== -->
+        <section class="page-width section-block" aria-labelledby="tip-title">
+            <div class="tip-box">
+                <img src="images/illustrator/icon-chef-hat.svg" width="96" height="96" alt="Chef hat icon">
+                <div>
+                    <h2 id="tip-title">Chef's tip</h2>
+                    <p>Always taste as you cook. A pinch of salt or a squeeze of lemon at the end can make a simple dish taste amazing.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER (same on every page) ========== -->
+    <footer><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">f</span><span>foodify<span class="brand-dot">.</span></span></a><p>Made for good food days. © 2026 Foodify</p></footer>
+</body>
+
+</html>
