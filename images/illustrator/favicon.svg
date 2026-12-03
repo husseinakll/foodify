@@ -1,13 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Generator: Adobe Illustrator 27.1.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 viewBox="0 0 32 32" style="enable-background:new 0 0 32 32;" xml:space="preserve">
-<style type="text/css">
-	.st0{fill:#F27B3D;}
-	.st1{fill:#FFFFFF;}
-	.st2{font-family:'Georgia-BoldItalic';}
-	.st3{font-size:20px;}
-</style>
-<path class="st0" d="M9,0h14c5,0,9,4,9,9v14c0,5-4,9-9,9H9c-5,0-9-4-9-9V9C0,4,4,0,9,0z"/>
-<text transform="matrix(1 0 0 1 12.1914 23)" class="st1 st2 st3">f</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="9" fill="#f27b3d"/>
+  <text x="16" y="23" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="20" fill="#ffffff">f</text>
 </svg>

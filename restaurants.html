@@ -47,330 +47,77 @@
                     <p class="eyebrow"><span></span> VISIT US</p>
                     <h2 id="places-title">Find a Foodify near you</h2>
                 </div>
-                <a class="text-link" href="#menu">Jump to the menu <span aria-hidden="true">↓</span></a>
+
             </div>
 
             <div class="places-grid">
                 <article class="food-card">
                     <div class="card-image">
-                        <img src="images/photoshop/restaurant-green-table.jpg" alt="Stylish dining room of Green Table with wooden chairs and warm lights">
+                        <img src="images/photoshop/restaurant-green-table.jpg" alt="Fries Lab burger and fries">
                         <span class="card-tag">NEIGHBORHOOD PICK</span>
                     </div>
                     <div class="card-content">
                         <div>
-                            <h3>Green Table</h3>
-                            <p>Seasonal bowls · Fresh &amp; local</p>
-                            <p class="place-info">12 Olive Street · Open 11:00 – 22:00</p>
+                            <h3>Fries Lab</h3>
+                            <p>Burgers · Fries · Bold flavors</p>
+                            <p class="place-info">12 Olive Street · Open 12:00pm – 2:00am</p>
                         </div>
                         <span class="rating">★ 4.9</span>
                     </div>
-                    <a class="card-link" href="#menu">See the menu →</a>
+                    <a class="card-link" href="https://www.frieslab.net" target="_blank" rel="noopener noreferrer">See the menu →</a>
                 </article>
 
                 <article class="food-card">
                     <div class="card-image">
-                        <img src="images/photoshop/restaurant-little-noodle.jpg" alt="Bowl of ramen with egg, shrimp and chopsticks at Little Noodle">
+                        <img src="images/photoshop/restaurant-kfc-official.jpg" alt="KFC chicken meal with fried chicken and fries">
                         <span class="card-tag">LOVED BY LOCALS</span>
                     </div>
                     <div class="card-content">
                         <div>
-                            <h3>Little Noodle</h3>
-                            <p>Noodles · Comfort in a bowl</p>
-                            <p class="place-info">48 Market Road · Open 12:00 – 23:00</p>
+                            <h3>KFC</h3>
+                            <p>Chicken · It's Finger Lickin' Good</p>
+                            <p class="place-info">48 Market Road · Open 11:00am – 12:00am</p>
                         </div>
-                        <span class="rating">★ 4.8</span>
+                        <span class="rating">★ 4.2</span>
                     </div>
-                    <a class="card-link" href="#menu">See the menu →</a>
+                    <a class="card-link" href="https://menu.omegasoftware.ca/KFCLebanon" target="_blank" rel="noopener noreferrer">See the menu →</a>
                 </article>
 
                 <article class="food-card">
                     <div class="card-image">
-                        <img src="images/photoshop/restaurant-sunday-social.jpg" alt="Platter of grilled skewers and dipping sauces to share at Sunday Social">
+                        <img src="images/photoshop/restaurant-alabdallah.jpg" alt="Charcoal grilled chicken meal at AlAbdallah">
                         <span class="card-tag">WEEKEND FAVORITE</span>
                     </div>
                     <div class="card-content">
                         <div>
-                            <h3>Sunday Social</h3>
-                            <p>Grill &amp; gather · Made to share</p>
-                            <p class="place-info">7 Harbor Lane · Open 10:00 – 00:00</p>
+                            <h3>AlAbdallah</h3>
+                            <p>Charcoal chicken · Made to share</p>
+                            <p class="place-info">7 Harbor Lane · Open 10:00am – 10:00pm</p>
                         </div>
-                        <span class="rating">★ 4.9</span>
+                        <span class="rating">★ 4.4</span>
                     </div>
-                    <a class="card-link" href="#menu">See the menu →</a>
+                    <a class="card-link" href="https://menu.alabdalla.org" target="_blank" rel="noopener noreferrer">See the menu →</a>
                 </article>
             </div>
         </section>
 
-        <!-- ========== MENU: filter buttons + dish cards ========== -->
         <section class="section-block menu-section" id="menu" aria-labelledby="menu-title">
             <div class="page-width">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow"><span></span> OUR MENU</p>
-                    <h2 id="menu-title">What are you craving?</h2>
+                <div class="section-heading"><div><p class="eyebrow"><span></span> OUR MENU</p><h2 id="menu-title">Choose what you’re craving and get cooking!</h2></div></div>
+                <input class="filter-input" type="radio" name="category" id="cat-all" checked>
+                <input class="filter-input" type="radio" name="category" id="cat-starters">
+                <input class="filter-input" type="radio" name="category" id="cat-mains">
+                <input class="filter-input" type="radio" name="category" id="cat-desserts">
+                <div class="filter-bar"><label for="cat-all">All</label><label for="cat-starters">Starters</label><label for="cat-mains">Mains</label><label for="cat-desserts">Desserts</label></div>
+                <div class="menu-grid">
+                    <a class="food-card menu-recipe-link starters" href="recipes.html#recipe-bruschetta"><div class="card-image"><img src="images/photoshop/dish-bruschetta.jpg" alt="Toasted bread topped with diced tomatoes, garlic and basil"><span class="card-tag">STARTER</span></div><div class="card-content"><div><h3>Bruschetta</h3><p>Toasted bread, tomato, garlic and basil.</p></div></div></a>
+                    <a class="food-card menu-recipe-link mains" href="recipes.html#recipe-tomato-basil-pasta"><div class="card-image"><img src="images/photoshop/dish-pasta.jpg" alt="Penne pasta in a rich tomato sauce"><span class="card-tag">MAIN</span></div><div class="card-content"><div><h3>Tomato Basil Pasta</h3><p>Slow-cooked sauce, basil and parmesan.</p></div></div></a>
+                    <a class="food-card menu-recipe-link desserts" href="recipes.html#recipe-tiramisu"><div class="card-image"><img src="images/photoshop/dish-tiramisu.jpg" alt="Slice of tiramisu dusted with cocoa powder"><span class="card-tag">DESSERT</span></div><div class="card-content"><div><h3>Tiramisu</h3><p>Coffee, mascarpone cream and cocoa.</p></div></div></a>
                 </div>
             </div>
-
-            <!-- Hidden radio buttons: one per category. "All" is checked first.
-                 They must stay right here, BEFORE .filter-bar and .menu-grid,
-                 because the CSS uses the "~" (sibling) selector. -->
-            <input class="filter-input" type="radio" name="category" id="cat-all" checked>
-            <input class="filter-input" type="radio" name="category" id="cat-starters">
-            <input class="filter-input" type="radio" name="category" id="cat-mains">
-            <input class="filter-input" type="radio" name="category" id="cat-desserts">
-            <input class="filter-input" type="radio" name="category" id="cat-drinks">
-
-            <!-- The visible filter "buttons" are labels for the radios above -->
-            <div class="filter-bar">
-                <label for="cat-all">All</label>
-                <label for="cat-starters">Starters</label>
-                <label for="cat-mains">Mains</label>
-                <label for="cat-desserts">Desserts</label>
-                <label for="cat-drinks">Drinks</label>
-            </div>
-
-            <!-- Dish cards. The second class (starters / mains / desserts / drinks)
-                 is the category used by the filter. -->
-            <div class="menu-grid">
-
-                <!-- ----- STARTERS ----- -->
-                <article class="food-card starters" id="card-bruschetta">
-                    <div class="card-image">
-                        <img src="images/photoshop/dish-bruschetta.jpg" alt="Toasted bread topped with diced tomatoes, garlic and basil">
-                        <span class="card-tag">STARTER</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Bruschetta</h3><p>Toasted bread, tomato, garlic and basil.</p></div>
-                        <span class="price">$6</span>
-                    </div>
-                    <a class="card-link" href="#dish-bruschetta">View details →</a>
-                </article>
-
-                <article class="food-card starters" id="card-soup">
-                    <div class="card-image">
-                        <img src="images/photoshop/dish-soup.jpg" alt="Bowl of creamy tomato soup with a swirl of cream">
-                        <span class="card-tag">STARTER</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Tomato Soup</h3><p>Roasted tomatoes, cream and fresh herbs.</p></div>
-                        <span class="price">$7</span>
-                    </div>
-                    <a class="card-link" href="#dish-soup">View details →</a>
-                </article>
-
-                <!-- ----- MAINS ----- -->
-                <article class="food-card mains" id="card-pasta">
-                    <div class="card-image">
-                        <img src="images/photoshop/dish-pasta.jpg" alt="Penne pasta in a rich tomato sauce">
-                        <span class="card-tag">MAIN</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Tomato Basil Pasta</h3><p>Slow-cooked sauce, basil and parmesan.</p></div>
-                        <span class="price">$14</span>
-                    </div>
-                    <a class="card-link" href="#dish-pasta">View details →</a>
-                </article>
-
-                <article class="food-card mains" id="card-salmon">
-                    <div class="card-image">
-                        <img src="images/photoshop/dish-salmon.jpg" alt="Grilled salmon fillet topped with fresh vegetables">
-                        <span class="card-tag">MAIN</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Grilled Salmon</h3><p>Lemon-herb salmon and seasonal vegetables.</p></div>
-                        <span class="price">$18</span>
-                    </div>
-                    <a class="card-link" href="#dish-salmon">View details →</a>
-                </article>
-
-                <!-- ----- DESSERTS ----- -->
-                <article class="food-card desserts" id="card-tiramisu">
-                    <div class="card-image">
-                        <img src="images/photoshop/dish-tiramisu.jpg" alt="Slice of tiramisu dusted with cocoa powder">
-                        <span class="card-tag">DESSERT</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Tiramisu</h3><p>Coffee, mascarpone cream and cocoa.</p></div>
-                        <span class="price">$7</span>
-                    </div>
-                    <a class="card-link" href="#dish-tiramisu">View details →</a>
-                </article>
-
-                <article class="food-card desserts" id="card-lava-cake">
-                    <div class="card-image">
-                        <img src="images/photoshop/dish-lava-cake.jpg" alt="Warm chocolate cake topped with vanilla ice cream and chocolate sauce">
-                        <span class="card-tag">DESSERT</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Chocolate Lava Cake</h3><p>Warm chocolate cake with a soft center.</p></div>
-                        <span class="price">$8</span>
-                    </div>
-                    <a class="card-link" href="#dish-lava-cake">View details →</a>
-                </article>
-
-                <!-- ----- DRINKS ----- -->
-                <article class="food-card drinks" id="card-lemonade">
-                    <div class="card-image">
-                        <img src="images/photoshop/drink-lemonade.jpg" alt="Glass of fresh lemonade with ice and lemon slices">
-                        <span class="card-tag">DRINK</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Fresh Lemonade</h3><p>Squeezed lemons, mint and a little honey.</p></div>
-                        <span class="price">$4</span>
-                    </div>
-                    <a class="card-link" href="#dish-lemonade">View details →</a>
-                </article>
-
-                <article class="food-card drinks" id="card-iced-tea">
-                    <div class="card-image">
-                        <img src="images/photoshop/drink-iced-tea.jpg" alt="Tall glass of iced tea with ice cubes and a lime slice">
-                        <span class="card-tag">DRINK</span>
-                    </div>
-                    <div class="card-content">
-                        <div><h3>Peach Iced Tea</h3><p>Black tea, ripe peach and ice.</p></div>
-                        <span class="price">$4</span>
-                    </div>
-                    <a class="card-link" href="#dish-iced-tea">View details →</a>
-                </article>
-
-            </div>
-            </div><!-- end .page-width -->
         </section>
     </main>
 
-    <!-- ========== DISH DETAIL POP-UPS (CSS only) ==========
-         Hidden until their "View details" link is clicked.
-         The × button links back to the card, which closes the pop-up. -->
-
-    <div class="modal" id="dish-bruschetta" role="dialog" aria-labelledby="title-bruschetta">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-bruschetta" aria-label="Close details">×</a>
-            <img src="images/photoshop/dish-bruschetta.jpg" alt="Close-up of bruschetta with tomatoes and basil">
-            <div class="modal-text">
-                <h2 id="title-bruschetta">Bruschetta</h2>
-                <p>Crunchy grilled bread rubbed with garlic, topped with fresh tomatoes, basil and olive oil.</p>
-                <ul>
-                    <li><strong>Price:</strong> $6</li>
-                    <li><strong>Vegetarian:</strong> Yes</li>
-                    <li><strong>Allergens:</strong> Gluten</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="dish-soup" role="dialog" aria-labelledby="title-soup">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-soup" aria-label="Close details">×</a>
-            <img src="images/photoshop/dish-soup.jpg" alt="Bowl of tomato soup topped with herbs on a linen napkin">
-            <div class="modal-text">
-                <h2 id="title-soup">Tomato Soup</h2>
-                <p>Oven-roasted tomatoes blended with onion, garlic and a touch of cream. Served with bread.</p>
-                <ul>
-                    <li><strong>Price:</strong> $7</li>
-                    <li><strong>Vegetarian:</strong> Yes</li>
-                    <li><strong>Allergens:</strong> Milk, gluten</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="dish-pasta" role="dialog" aria-labelledby="title-pasta">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-pasta" aria-label="Close details">×</a>
-            <img src="images/photoshop/dish-pasta.jpg" alt="White plate of penne in tomato sauce">
-            <div class="modal-text">
-                <h2 id="title-pasta">Tomato Basil Pasta</h2>
-                <p>Penne in a tomato sauce cooked for three hours, finished with fresh basil and aged parmesan.</p>
-                <ul>
-                    <li><strong>Price:</strong> $14</li>
-                    <li><strong>Vegetarian:</strong> Yes</li>
-                    <li><strong>Allergens:</strong> Gluten, milk</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="dish-salmon" role="dialog" aria-labelledby="title-salmon">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-salmon" aria-label="Close details">×</a>
-            <img src="images/photoshop/dish-salmon.jpg" alt="Plate of grilled salmon with colorful vegetables">
-            <div class="modal-text">
-                <h2 id="title-salmon">Grilled Salmon</h2>
-                <p>Fresh salmon grilled with lemon and herbs, served with roasted seasonal vegetables.</p>
-                <ul>
-                    <li><strong>Price:</strong> $18</li>
-                    <li><strong>Vegetarian:</strong> No</li>
-                    <li><strong>Allergens:</strong> Fish</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="dish-tiramisu" role="dialog" aria-labelledby="title-tiramisu">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-tiramisu" aria-label="Close details">×</a>
-            <img src="images/photoshop/dish-tiramisu.jpg" alt="Layers of tiramisu seen from the side">
-            <div class="modal-text">
-                <h2 id="title-tiramisu">Tiramisu</h2>
-                <p>Ladyfingers soaked in espresso, layered with mascarpone cream and dusted with cocoa.</p>
-                <ul>
-                    <li><strong>Price:</strong> $7</li>
-                    <li><strong>Vegetarian:</strong> Yes</li>
-                    <li><strong>Allergens:</strong> Eggs, milk, gluten</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="dish-lava-cake" role="dialog" aria-labelledby="title-lava-cake">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-lava-cake" aria-label="Close details">×</a>
-            <img src="images/photoshop/dish-lava-cake.jpg" alt="Chocolate cake with two scoops of vanilla ice cream on a plate">
-            <div class="modal-text">
-                <h2 id="title-lava-cake">Chocolate Lava Cake</h2>
-                <p>A warm chocolate cake with a melting center, served with vanilla ice cream.</p>
-                <ul>
-                    <li><strong>Price:</strong> $8</li>
-                    <li><strong>Vegetarian:</strong> Yes</li>
-                    <li><strong>Allergens:</strong> Eggs, milk, gluten</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="dish-lemonade" role="dialog" aria-labelledby="title-lemonade">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-lemonade" aria-label="Close details">×</a>
-            <img src="images/photoshop/drink-lemonade.jpg" alt="Jug and glass of lemonade with mint leaves">
-            <div class="modal-text">
-                <h2 id="title-lemonade">Fresh Lemonade</h2>
-                <p>Freshly squeezed lemons with mint, a little honey and lots of ice.</p>
-                <ul>
-                    <li><strong>Price:</strong> $4</li>
-                    <li><strong>Vegetarian:</strong> Yes</li>
-                    <li><strong>Allergens:</strong> None</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="dish-iced-tea" role="dialog" aria-labelledby="title-iced-tea">
-        <div class="modal-box">
-            <a class="modal-close" href="#card-iced-tea" aria-label="Close details">×</a>
-            <img src="images/photoshop/drink-iced-tea.jpg" alt="Glass of iced tea with ice and lime on a dark background">
-            <div class="modal-text">
-                <h2 id="title-iced-tea">Peach Iced Tea</h2>
-                <p>Home-brewed black tea mixed with ripe peach, served cold over ice.</p>
-                <ul>
-                    <li><strong>Price:</strong> $4</li>
-                    <li><strong>Vegetarian:</strong> Yes</li>
-                    <li><strong>Allergens:</strong> None</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========== FOOTER (same on every page) ========== -->
     <footer><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">f</span><span>foodify<span class="brand-dot">.</span></span></a><p>Made for good food days. © 2026 Foodify</p></footer>
 </body>
 
