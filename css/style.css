@@ -1219,7 +1219,7 @@ footer p {
 /* Team cards */
 .team-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 22px;
 }
 
@@ -1269,9 +1269,7 @@ footer p {
 }
 
 
-/* =========================================================
-   CONTACT PAGE
-   ========================================================= */
+
 .contact-layout {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
